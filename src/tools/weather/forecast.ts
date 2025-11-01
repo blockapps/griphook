@@ -103,6 +103,6 @@ export function registerForecastTool(server: McpServer) {
     forecastTool.name,
     forecastTool.description,
     forecastTool.parameters,
-    forecastTool.handler
+    async (args, extra) => forecastTool.handler(args as { latitude: number; longitude: number })
   );
 }

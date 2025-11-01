@@ -148,6 +148,6 @@ export function registerPurchaseTool(server: McpServer) {
     purchaseTool.name,
     purchaseTool.description,
     purchaseTool.parameters,
-    purchaseTool.handler
+    async (args, extra) => purchaseTool.handler(args as { asset: string; quantity: number })
   );
 }

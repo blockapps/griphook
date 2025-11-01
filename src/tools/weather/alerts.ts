@@ -71,6 +71,6 @@ export function registerAlertsTool(server: McpServer) {
     alertsTool.name,
     alertsTool.description,
     alertsTool.parameters,
-    alertsTool.handler
+    async (args, extra) => alertsTool.handler(args as { state: string })
   );
 }
