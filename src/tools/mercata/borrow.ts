@@ -93,6 +93,6 @@ export function registerBorrowTool(server: McpServer) {
     borrowTool.name,
     borrowTool.description,
     borrowTool.parameters,
-    borrowTool.handler
+    async (args, extra) => borrowTool.handler(args as { reserveAddress: string; escrowAddress: string; quantity: number })
   );
 }

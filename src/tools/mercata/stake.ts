@@ -147,6 +147,6 @@ export function registerStakeTool(server: McpServer) {
     stakeTool.name,
     stakeTool.description,
     stakeTool.parameters,
-    stakeTool.handler
+    async (args, extra) => stakeTool.handler(args as { assetName: string; quantity: number })
   );
 }
